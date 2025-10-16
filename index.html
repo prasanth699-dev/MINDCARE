@@ -1,0 +1,215 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mind Care — Mental Health Awareness</title>
+  <meta name="description" content="Mind Care — mood tracker, articles, foods, and calming videos." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="page">
+
+    <!-- NAVBAR -->
+    <header class="navbar" role="banner">
+      <div class="nav-inner container">
+        <a class="brand" href="#" data-link="home" aria-label="Mind Care Blog home">🧠 Mind Care</a>
+
+        <nav class="nav-menu" role="navigation" aria-label="Main navigation">
+          <ul>
+            <li><a href="#" data-link="home">Home</a></li>
+            <li><a href="#" data-link="articles">Articles</a></li>
+            <li><a href="#" data-link="food">Food & Wellness</a></li>
+            <li><a href="#" data-link="videos">Videos</a></li>
+            <li><a href="#" data-link="about">About</a></li>
+            <li><a href="#" data-link="contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div id="mobile-nav" class="mobile-nav" aria-hidden="true">
+        <ul>
+          <li><a href="#" data-link="home">Home</a></li>
+          <li><a href="#" data-link="articles">Articles</a></li>
+          <li><a href="#" data-link="food">Food & Wellness</a></li>
+          <li><a href="#" data-link="videos">Videos</a></li>
+          <li><a href="#" data-link="about">About</a></li>
+          <li><a href="#" data-link="contact">Contact</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="container">
+
+      <!-- TOP BANNER -->
+      <section id="topbar" class="topbar section">
+        <div class="topbar-inner">
+          <div class="greeting" id="greeting">Welcome — let's check in</div>
+          <div class="quote" id="quote">“Take a gentle breath — you're doing your best.”</div>
+        </div>
+      </section>
+
+      <!-- MOOD TRACKER -->
+      <section id="home" class="section" aria-labelledby="home-title">
+        <h2 id="home-title">Mood Check — How are you feeling right now?</h2>
+        <p class="section-sub">Select a mood and receive articles, food mini-articles, and supportive video summaries tailored to that mood.</p>
+
+        <div class="mood-row">
+          <div class="mood-intro card">
+            <label for="username">Your name (optional):</label>
+            <div class="name-row">
+              <input id="username" placeholder="Type your name (so we can greet you)" />
+              <button id="saveNameBtn" class="btn small">Save</button>
+            </div>
+            <p class="p-xs">Mood selections are stored locally on this device only.</p>
+          </div>
+
+          <div class="mood-grid" role="list" aria-label="Mood options">
+            <!-- 11 moods -->
+            <button class="mood-card" data-mood="Happy" aria-pressed="false"><div class="emoji">😄</div><div class="label">Happy</div></button>
+            <button class="mood-card" data-mood="Neutral" aria-pressed="false"><div class="emoji">😐</div><div class="label">Neutral</div></button>
+            <button class="mood-card" data-mood="Sad" aria-pressed="false"><div class="emoji">😔</div><div class="label">Sad</div></button>
+            <button class="mood-card" data-mood="Stressed" aria-pressed="false"><div class="emoji">😣</div><div class="label">Stressed</div></button>
+            <button class="mood-card" data-mood="Angry" aria-pressed="false"><div class="emoji">😡</div><div class="label">Angry</div></button>
+            <button class="mood-card" data-mood="Tired" aria-pressed="false"><div class="emoji">😴</div><div class="label">Tired</div></button>
+            <button class="mood-card" data-mood="Excited" aria-pressed="false"><div class="emoji">🤩</div><div class="label">Excited</div></button>
+            <button class="mood-card" data-mood="Lonely" aria-pressed="false"><div class="emoji">😢</div><div class="label">Lonely</div></button>
+            <button class="mood-card" data-mood="Anxious" aria-pressed="false"><div class="emoji">😬</div><div class="label">Anxious</div></button>
+            <button class="mood-card" data-mood="Overwhelmed" aria-pressed="false"><div class="emoji">😵</div><div class="label">Overwhelmed</div></button>
+            <button class="mood-card" data-mood="Relaxed" aria-pressed="false"><div class="emoji">😌</div><div class="label">Relaxed</div></button>
+          </div>
+        </div>
+
+        <div id="recommendations" class="recommendations card hidden" aria-live="polite">
+          <h3 id="recTitle">Personalized recommendations</h3>
+          <div id="recMessage" class="p-xs"></div>
+
+          <div class="rec-columns">
+            <div class="rec-col">
+              <h4>Articles</h4>
+              <div id="suggestedArticles" class="suggested-articles"></div>
+            </div>
+            <div class="rec-col">
+              <h4>Food — Mini Articles</h4>
+              <div id="suggestedFoods" class="suggested-foods"></div>
+            </div>
+            <div class="rec-col">
+              <h4>Videos — Supportive summaries</h4>
+              <div id="suggestedVideos" class="suggested-videos"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="moodHistory" class="mood-history card hidden">
+          <h4>Recent moods</h4>
+          <ul id="historyList"></ul>
+          <div class="history-actions">
+            <button class="btn small" id="exportHistory">Export CSV</button>
+            <button class="btn small outline" id="clearHistory">Clear</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOPICS -->
+      <section id="topics" class="topics section" aria-labelledby="topics-title">
+        <h3 id="topics-title">Explore by Topic</h3>
+        <div class="topic-list" role="list">
+          <button class="topic-pill" data-topic="mindfulness">💚 Mindfulness</button>
+          <button class="topic-pill" data-topic="stress">🧩 Stress Management</button>
+          <button class="topic-pill" data-topic="motivation">⚡ Motivation</button>
+          <button class="topic-pill" data-topic="therapy">💬 Therapy Tips</button>
+          <button class="topic-pill" data-topic="emotions">🧠 Emotional Health</button>
+          <button class="topic-pill" data-topic="sleep">🌙 Sleep & Relaxation</button>
+          <button class="topic-pill" data-topic="nutrition">🍎 Nutrition</button>
+        </div>
+      </section>
+
+      <!-- FOOD & WELLNESS -->
+      <section id="food" class="section" aria-labelledby="food-title">
+        <h3 id="food-title">Food & Wellness — Mini Articles</h3>
+        <p class="section-sub">Short, friendly mini-articles explaining how certain foods support wellbeing.</p>
+        <div id="foodGrid" class="food-grid"></div>
+      </section>
+
+      <!-- FEATURED ARTICLES -->
+      <section id="featured" class="section" aria-labelledby="featured-title">
+        <h3 id="featured-title">Featured Articles</h3>
+        <p class="section-sub">Curated reads — click any card or the Read button to open the full article in a modal.</p>
+        <div id="articleGrid" class="article-grid" role="list"></div>
+        <div class="more-link"><button class="btn outline" data-link="articles">See all articles</button></div>
+      </section>
+
+      <!-- VIDEOS (Library) -->
+      <section id="videos" class="section hidden" aria-labelledby="videos-title">
+        <h3 id="videos-title">Video Library — Supportive Summaries</h3>
+        <p class="section-sub">Each entry includes a short blurb describing how this video supports wellbeing. Click to open in a new tab.</p>
+        <div id="videoGrid" class="video-grid"></div>
+      </section>
+
+      <!-- ALL ARTICLES PAGE -->
+      <section id="articles" class="section hidden" aria-labelledby="articles-title">
+        <h3 id="articles-title">All Articles</h3>
+        <div id="articlesList" class="articles-list"></div>
+      </section>
+
+      <!-- ARTICLE MODAL -->
+      <div id="articleModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-inner card">
+          <button id="closeModal" class="btn small ghost" aria-label="Close article">Close</button>
+          <h2 id="modalTitle"></h2>
+          <p id="modalMeta" class="p-xs"></p>
+          <div id="modalContent" class="article-content"></div>
+          <div id="modalRelated" class="related"></div>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <section id="about" class="section about-page hidden" aria-labelledby="about-page-title">
+        <h3 id="about-page-title">About Mind Care</h3>
+        <div class="about-long">
+          <p>Mind Care shares practical, research-informed suggestions to support everyday mental health. This is a demo project for learning and awareness — not a substitute for medical care.</p>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section contact-page hidden" aria-labelledby="contact-title">
+        <h3 id="contact-title">Contact</h3>
+        <form id="contactForm" class="contact-form">
+          <div class="form-row"><label for="cname">Name</label><input id="cname" required/></div>
+          <div class="form-row"><label for="cemail">Email</label><input id="cemail" type="email" required/></div>
+          <div class="form-row"><label for="cmessage">Message</label><textarea id="cmessage" rows="5" required></textarea></div>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Send</button>
+            <button class="btn ghost" type="button" id="resetForm">Clear</button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner container">
+        <div>
+          <a href="#" data-link="home" class="brand">🧠 Mind Care</a>
+          <p class="p-xs">Practical tips for everyday wellbeing.</p>
+        </div>
+        <div>
+          <small>© 2025 Mind Care — Not a substitute for professional care</small>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- status live region -->
+  <div id="status" class="sr-only" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

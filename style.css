@@ -1,0 +1,134 @@
+ /* --------------------------------------------------------------------------
+   Mind Care — style.css
+   Crisp, modern styles. No blur. Responsive and accessible.
+   -------------------------------------------------------------------------- */
+
+:root{
+  --bg: #f8fbfc;
+  --surface: #ffffff;
+  --muted: #6b7280;
+  --text: #0f172a;
+  --accent-1: #48c6ef;
+  --accent-2: #6f86d6;
+  --accent-3: #7bd389;
+  --radius: 12px;
+  --shadow-sm: 0 6px 18px rgba(2,6,23,0.06);
+  --shadow-md: 0 16px 48px rgba(2,6,23,0.08);
+  --max: 1200px;
+  --gap: 18px;
+  --transition: 220ms cubic-bezier(.2,.9,.2,1);
+}
+
+/* Reset & basics */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.container{max-width:var(--max);margin:0 auto;padding:18px}
+a{color:inherit;text-decoration:none}
+
+/* accessibility helper */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+/* navbar */
+.navbar{position:sticky;top:0;z-index:80;background:linear-gradient(90deg, rgba(72,198,239,0.02), rgba(111,134,214,0.02));border-bottom:1px solid rgba(2,6,23,0.04);backdrop-filter: blur(0);margin-bottom:10px}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 8px}
+.brand{font-weight:800;display:inline-flex;gap:10px;align-items:center;font-size:1rem}
+.nav-menu ul{display:flex;gap:12px;margin:0;padding:0;list-style:none;align-items:center}
+.nav-menu a{padding:8px 12px;border-radius:10px;font-weight:600}
+.nav-menu a:hover{background:rgba(111,134,214,0.06)}
+
+/* mobile */
+.mobile-menu-toggle{display:none;border:0;background:transparent;cursor:pointer}
+
+/* topbar */
+.topbar{padding:14px 0}
+.topbar-inner{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.greeting{font-weight:700;font-size:1.05rem}
+.quote{color:var(--muted);font-style:italic}
+
+/* sections */
+.section{padding:18px 0}
+.section-sub{color:var(--muted);margin:6px 0 12px 0}
+
+/* cards */
+.card{background:var(--surface);padding:12px;border-radius:12px;box-shadow:var(--shadow-sm);border:1px solid rgba(2,6,23,0.03)}
+
+/* mood layout */
+.mood-row{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.mood-intro{min-width:240px;max-width:360px}
+.name-row{display:flex;gap:8px;margin-top:8px}
+#username{padding:8px 10px;border-radius:8px;border:1px solid rgba(2,6,23,0.06);width:100%}
+
+/* buttons */
+.btn{padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:700;border:1px solid transparent;background:var(--surface);transition:transform var(--transition)}
+.btn.small{padding:6px 10px;font-size:0.95rem}
+.btn.primary{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#fff;border:none;box-shadow:var(--shadow-sm)}
+.btn.ghost{background:transparent;border:1px solid rgba(2,6,23,0.06)}
+.btn.outline{background:transparent;border:1px dashed rgba(2,6,23,0.06)}
+
+/* mood grid */
+.mood-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;flex:1}
+.mood-card{background:var(--surface);border-radius:12px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:var(--shadow-sm);border:1px solid rgba(2,6,23,0.04);cursor:pointer;transition:transform var(--transition),box-shadow var(--transition)}
+.mood-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.mood-card .emoji{font-size:32px}
+.mood-card .label{font-weight:800;color:var(--text)}
+.mood-card[aria-pressed="true"]{outline:3px solid rgba(111,134,214,0.12);transform:translateY(-4px) scale(1.02)}
+
+/* recommendations */
+.recommendations{margin-top:14px;padding:14px;border-radius:12px}
+.rec-columns{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.rec-col{flex:1;min-width:220px}
+.suggested-articles .rec-article{margin-bottom:10px;padding:10px;border-radius:10px;background:linear-gradient(180deg,#fff,#fff);border:1px solid rgba(2,6,23,0.03);box-shadow:var(--shadow-sm)}
+.suggested-foods .food-mini{margin-bottom:10px;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fff);border:1px solid rgba(2,6,23,0.03);box-shadow:var(--shadow-sm)}
+.suggested-videos .video-mini{margin-bottom:10px;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fff);border:1px solid rgba(2,6,23,0.03);box-shadow:var(--shadow-sm)}
+
+/* food grid */
+.food-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.food-card{background:var(--surface);padding:12px;border-radius:12px;box-shadow:var(--shadow-sm);display:flex;gap:10px;align-items:center;border:1px solid rgba(2,6,23,0.04)}
+.food-meta{font-size:26px}
+
+/* article grid */
+.article-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:12px}
+.article-card{background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-md);display:flex;flex-direction:column;border:1px solid rgba(2,6,23,0.04);transition:transform var(--transition)}
+.article-card:hover{transform:translateY(-8px)}
+.article-card img{width:100%;height:160px;object-fit:cover;display:block}
+.card-body{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+
+/* video grid */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px}
+.video-card{padding:10px;border-radius:10px;background:var(--surface);box-shadow:var(--shadow-sm);border:1px solid rgba(2,6,23,0.03)}
+
+/* article view inside modal */
+.modal{position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(2,6,23,0.45);display:flex;align-items:center;justify-content:center;z-index:2000;padding:18px}
+.modal.hidden{display:none}
+.modal-inner{width:100%;max-width:900px;max-height:90vh;overflow:auto;padding:20px;border-radius:12px;background:var(--surface);box-shadow:var(--shadow-md);position:relative}
+.modal-inner .article-content p{margin-bottom:12px;line-height:1.6;color:var(--muted)}
+
+/* related */
+.related{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+
+/* contact & forms */
+.contact-form{max-width:720px;margin:12px auto 40px;text-align:left}
+.form-row{margin-bottom:12px;display:flex;flex-direction:column;gap:6px}
+.form-row label{font-weight:600;font-size:0.95rem}
+.form-row input,.form-row textarea{padding:10px 12px;border-radius:10px;border:1px solid rgba(2,6,23,0.06);font-size:1rem}
+
+/* mood history */
+.mood-history{margin-top:12px;background:var(--surface);padding:12px;border-radius:10px;box-shadow:var(--shadow-sm)}
+.mood-history ul{list-style:none;padding:0;margin:8px 0}
+
+/* footer */
+.site-footer{margin-top:18px;border-top:1px solid rgba(2,6,23,0.03);background:linear-gradient(180deg, rgba(111,134,214,0.02), rgba(72,198,239,0.01));padding:14px}
+.footer-inner{display:flex;justify-content:space-between;gap:12px;align-items:center}
+
+/* responsive */
+@media (max-width:980px){
+  .nav-menu{display:none}
+  .mobile-menu-toggle{display:inline-block}
+  .mood-row{flex-direction:column}
+  .article-hero img{height:220px}
+}
+@media (max-width:480px){
+  .container{padding:12px}
+  .article-hero img{height:180px}
+  .mood-card .emoji{font-size:28px}
+}
